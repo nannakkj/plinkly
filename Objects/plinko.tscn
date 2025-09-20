@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3 uid="uid://crbnuauujunrm"]
+
+[ext_resource type="Script" uid="uid://c57mj283tko4b" path="res://script/plinko.gd" id="1_bufds"]
+[ext_resource type="Script" uid="uid://bmnlr7rlxcx6j" path="res://script/collect.gd" id="1_ppf8f"]
+[ext_resource type="Script" uid="uid://ctjwgqxfw0sr6" path="res://script/point_in_ball.gd" id="1_wyvp0"]
+[ext_resource type="PackedScene" uid="uid://bdpfx20nj8dh6" path="res://Objects/Ball.tscn" id="2_cd8m5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppf8f"]
+size = Vector2(400, 42.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8olf"]
+size = Vector2(15, 269.5606)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyvp0"]
+size = Vector2(23.499939, 271.3902)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r8olf"]
+
+[node name="Plinko" type="Node2D"]
+script = ExtResource("1_bufds")
+ball_scene = ExtResource("2_cd8m5")
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("1_ppf8f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 232)
+shape = SubResource("RectangleShape2D_ppf8f")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(-96, 0)
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-111.5, 122.2197)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_r8olf")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(307.7499, 121.30493)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_wyvp0")
+
+[node name="Balls" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="ball" type="StaticBody2D" parent="Balls" groups=["ball_obs"]]
+position = Vector2(-96.135, 0)
+script = ExtResource("1_wyvp0")
+metadata/_edit_lock_ = true
+
+[node name="circle" type="CollisionShape2D" parent="Balls/ball"]
+position = Vector2(-27, 162)
+shape = SubResource("CircleShape2D_r8olf")
+metadata/_edit_lock_ = true
+
+[node name="ball2" type="StaticBody2D" parent="Balls" groups=["ball_obs"]]
+position = Vector2(-96.135, 0)
+script = ExtResource("1_wyvp0")
+metadata/_edit_lock_ = true
+
+[node name="circle" type="CollisionShape2D" parent="Balls/ball2"]
+position = Vector2(32, 97)
+shape = SubResource("CircleShape2D_r8olf")
+metadata/_edit_lock_ = true
+
+[node name="ball3" type="StaticBody2D" parent="Balls" groups=["ball_obs"]]
+position = Vector2(-96.135, 0)
+script = ExtResource("1_wyvp0")
+metadata/_edit_lock_ = true
+
+[node name="circle" type="CollisionShape2D" parent="Balls/ball3"]
+position = Vector2(96, 162)
+shape = SubResource("CircleShape2D_r8olf")
+
+[node name="ball4" type="StaticBody2D" parent="Balls" groups=["ball_obs"]]
+position = Vector2(-96.135, 0)
+script = ExtResource("1_wyvp0")
+metadata/_edit_lock_ = true
+
+[node name="circle" type="CollisionShape2D" parent="Balls/ball4"]
+position = Vector2(155, 97)
+shape = SubResource("CircleShape2D_r8olf")
+
+[node name="ball5" type="StaticBody2D" parent="Balls" groups=["ball_obs"]]
+position = Vector2(-96.135, 0)
+script = ExtResource("1_wyvp0")
+metadata/_edit_lock_ = true
+
+[node name="circle" type="CollisionShape2D" parent="Balls/ball5"]
+position = Vector2(216, 161)
+shape = SubResource("CircleShape2D_r8olf")

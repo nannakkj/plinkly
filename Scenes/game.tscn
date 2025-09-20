@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4xk8hlj8k0w"]
+
+[ext_resource type="Script" uid="uid://dar0bvu7f1fts" path="res://script/game.gd" id="1_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://crbnuauujunrm" path="res://Objects/plinko.tscn" id="2_qxrlw"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_wrm1d")
+
+[node name="Plinko1" parent="." instance=ExtResource("2_qxrlw")]
+position = Vector2(225, 119)

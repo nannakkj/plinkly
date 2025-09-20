@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bdpfx20nj8dh6"]
+
+[ext_resource type="Script" uid="uid://owb00yqvsp0c" path="res://script/ball.gd" id="1_xkc2d"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hph34"]
+friction = 0.1
+bounce = 0.6
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hph34"]
+radius = 18.027756
+
+[node name="Ball" type="RigidBody2D" node_paths=PackedStringArray("area") groups=["ball"]]
+physics_material_override = SubResource("PhysicsMaterial_hph34")
+script = ExtResource("1_xkc2d")
+area = NodePath("Area2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hph34")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_hph34")
